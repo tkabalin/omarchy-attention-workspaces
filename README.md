@@ -19,6 +19,10 @@ omarchy plugin add https://github.com/tkabalin/omarchy-attention-workspaces --en
 
 It takes the place of the built-in Workspaces widget, so remove that one from the bar. Update with `omarchy plugin update`.
 
+## Usage
+
+Nothing to set up. When a window on another workspace asks for attention, that workspace's number pulses in your theme's urgent colour until you go there. Click a number to switch to that workspace, click the current workspace's layout icon to cycle its layout, and scroll over the numbers to move between workspaces.
+
 ## Remove
 
 ```bash
