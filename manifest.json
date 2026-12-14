@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "tkabalin.attention-workspaces",
+  "name": "Attention Workspaces",
+  "version": "1.0.0",
+  "author": "tkabalin",
+  "license": "MIT",
+  "description": "Omarchy's workspace numbers, with a pulse on any workspace whose window asks for attention",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Attention Workspaces", "description": "Workspace numbers that pulse when a window asks for attention", "category": "Compositor", "allowMultiple": false, "defaultSection": "left" }
+}
