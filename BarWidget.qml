@@ -266,6 +266,7 @@ BarWidget {
       model: root.workspaceIds()
 
       WidgetButton {
+        id: button
         required property int modelData
 
         readonly property var workspace: root.workspaceById(modelData)
@@ -283,6 +284,10 @@ BarWidget {
           loops: Animation.Infinite
           NumberAnimation { to: 0.25; duration: Style.duration(600); easing.type: Easing.InOutSine }
           NumberAnimation { to: 1; duration: Style.duration(600); easing.type: Easing.InOutSine }
+          // The animation's writes replace the opacity binding below, so put it
+          // back once the workspace stops asking, or the number keeps whatever
+          // brightness the pulse stopped at.
+          onStopped: button.opacity = Qt.binding(function() { return button.occupied || button.shown ? 1 : 0.5 })
         }
         readonly property bool firstGuest: root.blockOf(modelData) !== root.block && index > 0 && root.blockOf(root.workspaceIds()[index - 1]) === root.block
         required property int index
